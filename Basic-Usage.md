@@ -11,10 +11,10 @@ We have Products:
 ```java
 public class Product {
 
-    private final Long id;
-    private final String number;
-    private final String name;
-    private final String description;
+    private Long id;
+    private String number;
+    private String name;
+    private String description;
 
     public Product(String number, String name, String description) {
         this.number = number;
@@ -22,18 +22,19 @@ public class Product {
         this.description = description;
     }
 
-   // some methods to do things on the Product
+   // some methods to do things on Products
 ```
+}
 
 And Items associated to those Products:
 
 ```java
 public class Item {
 
-    private final Long id;
-    private final String number;
-    private final Product product;
-    private final BigDecimal price;
+    private Long id;
+    private String number;
+    private Product product;
+    private BigDecimal price;
 
     public Item(String number, Product product, BigDecimal price) {
         this.number = number;
@@ -41,7 +42,7 @@ public class Item {
         this.price = price;
     }
 
-    // some methods to do things on the Item
+    // some methods to do things with Items
 ```
 
 We also have Orders:
@@ -49,7 +50,7 @@ We also have Orders:
 ```java
 public class Order {
 
-    private final Long id;
+    private Long id;
     private final OrderNumber number;
     private final List<LineItem> lines = new ArrayList<LineItem>();
 
@@ -76,6 +77,38 @@ public class Order {
     }
 
     // more methods to do things with Orders
+```
+}
+
+Each Order is composed of LineItems:
+
+```java
+public class LineItem  {
+
+    private Long id;
+    private String itemNumber;
+    private BigDecimal itemUnitPrice;
+    private int quantity;
+    private Order order;
+
+    public static LineItem from(Item item) {
+        return new LineItem(
+                item.getNumber(),
+                item.getPrice());
+    }
+
+    public LineItem(String itemNumber, BigDecimal itemUnitPrice) {
+        this.itemNumber = itemNumber;
+        this.itemUnitPrice = itemUnitPrice;
+        this.quantity = 1;
+    }
+
+    public void incrementQuantity(int count) {
+        quantity += count;
+    }
+
+    // more things we can do with LineItems
+}
 ```
 
 ## The Database
