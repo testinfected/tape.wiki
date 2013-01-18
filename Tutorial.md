@@ -114,7 +114,7 @@ public class LineItem  {
 
 ## The Database
 
-The examples in this page assume the following database schema:
+We need a database schema to store our data. We'll make a simple schema that maps to our object model:
 
 ```sql
 create database petstore;
