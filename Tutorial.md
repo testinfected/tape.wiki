@@ -1,11 +1,12 @@
 ## Our example
 
-Let's assume a simple shopping application with a simplistic domain. 
+Consider a shopping application with a simplistic domain. 
 
-There are products, and items associated to these products. There are also orders composed of order lines. An order line references an item and the price of that item at purchase time. Finally, orders are paid by customers with a choice of payment methods. One obvious payment method is payment by credit card.
+There are products, and items associated to these products. There are also orders composed of order lines. An order line references an item and holds the price of that item at purchase time. Finally, orders are paid by customers with a choice of payment methods, one of them being credit card payment.
 
 ## The Object Model
-We need an object model for our domain. Let's do something very simple.
+
+We need an object model for our domain. Let's do something simple.
 
 We have Products:
 ```java
