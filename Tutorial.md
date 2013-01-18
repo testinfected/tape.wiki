@@ -169,7 +169,7 @@ create table line_items (
 
 ## Connecting to the database
 
-You can use the DriverManagerDataSource do get a JDBC connection to your database:
+We can use the DriverManagerDataSource do get a JDBC connection to our database:
 
 ```java
 DataSource dataSource = new DriverManagerDataSource("jdbc:mysql://localhost:3306/petstore", "root", "");
@@ -180,4 +180,6 @@ connection.close();
 
 ## Defining the table mapping
 
-To define your Java to SQL mapping use simple Java objects. Here is the mapping from the 
+We define our Java to SQL mapping use simple Java objects.
+
+To be continued...
