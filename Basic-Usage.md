@@ -5,9 +5,9 @@ Let's assume a simple shopping application with a simplistic domain.
 There are products, and items associated to these products. There are also orders composed of order lines. An order line references an item and the price of that item at purchase time. Finally, orders are paid by customers with a choice of payment methods. One obvious payment method is payment by credit card.
 
 ## The Object Model
-There simplistic object model for our domain is presented next.
+We need an object model for our domain. Let's do something very simple.
 
-We have `Product`s:
+We have Products:
 ```java
 public class Product {
 
@@ -22,10 +22,10 @@ public class Product {
         this.description = description;
     }
 
-   // some methods that do things with the state of the Product
+   // some methods to do things on the Product
 ```
 
-And `Item`s for those `Product`s:
+And Items associated to those Products:
 
 ```java
 public class Item {
@@ -41,7 +41,41 @@ public class Item {
         this.price = price;
     }
 
-    // some methods that do things with the state of the Item
+    // some methods to do things on the Item
+```
+
+We also have Orders:
+
+```java
+public class Order {
+
+    private final Long id;
+    private final OrderNumber number;
+    private final List<LineItem> lines = new ArrayList<LineItem>();
+
+    private PaymentMethod paymentMethod;
+
+    public Order(String number) {
+        this.number = number;
+    }
+
+    public void addItem(Item item) {
+        addLineItem(LineItem.from(item));
+    }
+
+    public void addLineItem(LineItem lineItem) {
+        lines.add(lineItem);
+    }
+
+    public List<LineItem> getLineItems() {
+        return Collections.unmodifiableList(lines);
+    }
+
+    public void paidUsing(PaymentMethod paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    // more methods to do things with Orders
 ```
 
 ## The Database
