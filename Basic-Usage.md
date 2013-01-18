@@ -1,3 +1,49 @@
+## Our example
+
+Let's assume a simple shopping application with a simplistic domain. 
+
+There are products, and items associated to these products. There are also orders composed of order lines. An order line references an item and the price of that item at purchase time. Finally, orders are paid by customers with a choice of payment methods. One obvious payment method is payment by credit card.
+
+## The Object Model
+There simplistic object model for our domain is presented next.
+
+We have `Product`s:
+```java
+public class Product {
+
+    private final Long id;
+    private final String number;
+    private final String name;
+    private final String description;
+
+    public Product(String number, String name, String description) {
+        this.number = number;
+        this.name = name;
+        this.description = description;
+    }
+
+   // some methods that do things with the state of the Product
+```
+
+And `Item`s for those `Product`s:
+
+```java
+public class Item {
+
+    private final Long id;
+    private final String number;
+    private final Product product;
+    private final BigDecimal price;
+
+    public Item(String number, Product product, BigDecimal price) {
+        this.number = number;
+        this.product = product;
+        this.price = price;
+    }
+
+    // some methods that do things with the state of the Item
+```
+
 ## The Database
 
 The examples in this page assume the following database schema:
@@ -64,4 +110,6 @@ Connection connection = dataSource.getConnection();
 connection.close();
 ```
 
-## 
+## Defining the table mapping
+
+To define your Java to SQL mapping use simple Java objects. Here is the mapping from the 
