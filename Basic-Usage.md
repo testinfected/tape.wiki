@@ -23,8 +23,8 @@ public class Product {
     }
 
    // some methods to do things on Products
-```
 }
+```
 
 And Items associated to those Products:
 
@@ -43,6 +43,7 @@ public class Item {
     }
 
     // some methods to do things with Items
+}
 ```
 
 We also have Orders:
@@ -77,8 +78,8 @@ public class Order {
     }
 
     // more methods to do things with Orders
-```
 }
+```
 
 Each Order is composed of LineItems:
 
