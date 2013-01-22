@@ -55,7 +55,11 @@ public class ProductRecord {
 }
 ```
 
-Other records can be defined the same way. Some records might depend on other records, such as Item that depends on Product. We can simply pass dependent records as constructor parameters:
+Other records can be defined in a similar way.
+
+There are situations where some records might depend on other records. This is the case with Items and Products. To create an Item, we need a reference on its associated Product. 
+
+We can simply pass dependent records as constructor parameters:
 
 ```java
 public class ItemRecord {
