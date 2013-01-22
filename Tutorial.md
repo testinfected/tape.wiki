@@ -196,17 +196,6 @@ We define our Java to SQL mapping using Records. A Record is responsible for tra
 Let's define ProductRecord to map Products to SQL:
 
 ```java
-public abstract class AbstractRecord<T> implements Record<T> {
-    public void handleKeys(ResultSet keys, T entity) throws SQLException {
-        Access.idOf(entity).set(generatedId(keys));
-    }
-
-    private long generatedId(ResultSet rs) throws SQLException {
-        rs.first();
-        return rs.getLong(1);
-    }
-}
-
 public class ProductRecord extends AbstractRecord<Product> {
     private final Table<Product> products = new Table<Product>("products", this);
 
