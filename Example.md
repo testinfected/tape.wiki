@@ -4,4 +4,4 @@ There are products, and items associated to these products. There are also order
 
 ![Our Domain Model](http://yuml.me/diagram/scruffy;/class/// Cool Class Diagram, [Product]<>-items*>[Item], [Order]++-0..*>[LineItem], [Order]1-0..1>[<<PaymentMethod>>], [<<PaymentMethod>>]^-.-[CreditCardPayment])
 
-Continue to [Object Model](https://github.com/testinfected/tape/wiki/Tutorial)
+Continue to [The Object Model](https://github.com/testinfected/tape/wiki/Object-Model)
