@@ -1,4 +1,6 @@
-We need a database schema to store our data. Let's use a local MySQL instance and make a simple schema that maps to our object model:
+We need a database schema to store our data. 
+
+Let's use a local MySQL instance. We define a simple schema that maps to our object model:
 
 ```sql
 create database petstore;
