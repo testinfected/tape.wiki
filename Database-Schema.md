@@ -53,4 +53,4 @@ create table line_items (
 )
 ```
 
-Now to the [Table Mapping](https://github.com/testinfected/tape/wiki/Table-Mapping).
+Now we need to code the [Table Mapping](https://github.com/testinfected/tape/wiki/Table-Mapping).
