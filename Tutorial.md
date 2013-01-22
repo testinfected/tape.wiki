@@ -1,4 +1,8 @@
-## Our example
+## Our Example
+
+Let's use as an example a simple online shopping application.
+
+## The Domain
 
 [Example](https://github.com/testinfected/tape/wiki/Example)
 
