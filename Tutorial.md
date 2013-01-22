@@ -210,6 +210,7 @@ public class ProductRecord extends AbstractRecord<Product> {
 
     // Flush an existing Product to a PreparedStatement
     public void dehydrate(PreparedStatement st, Product product) throws SQLException {
+        // Use reflection to read the id field, which has no accessor
         id.set(st, idOf(product).get());
         number.set(st, product.getNumber());
         name.set(st, product.getName());
