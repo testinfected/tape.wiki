@@ -193,7 +193,7 @@ We define our Java to SQL mapping using Records. A Record is responsible for tra
 1. Dehydrating Objects to ResultSets
 1. Handling database auto generated keys
 
-Our ProductRecord, which maps Products to the database - looks like this:
+Our ProductRecord, which maps Products to the database, looks like this:
 
 ```java
 public class ProductRecord extends AbstractRecord<Product> {
