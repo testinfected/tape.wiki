@@ -187,13 +187,13 @@ connection.close();
 
 ## Defining the table mapping
 
-We define our Java to SQL mapping using Records. A Record is responsible for translating from and to JDBC ResultSets:
+We define our Java to SQL mapping using Records. A Record is responsible for translating to and from JDBC ResultSets. That means:
 
 1. Hydrating Objects from ResultSets
 1. Dehydrating Objects to ResultSets
-1. Dealing with database auto generated keys
+1. Handling database auto generated keys
 
-Let's define ProductRecord to map Products to SQL:
+Our ProductRecord, which maps Products to the database - looks like this:
 
 ```java
 public class ProductRecord extends AbstractRecord<Product> {
@@ -219,6 +219,22 @@ public class ProductRecord extends AbstractRecord<Product> {
 
     public static Table<Product> products() {
         return new ProductRecord().products;
+    }
+}
+```
+
+Given that all our entities use a surrogate key, the AbstractRecord captures the common behaviour of updating the id field with the generated value from the database:
+
+```java
+public abstract class AbstractRecord<T> implements Record<T> {
+
+    public void handleKeys(ResultSet keys, T entity) throws SQLException {
+        Access.idOf(entity).set(generatedId(keys));
+    }
+
+    private long generatedId(ResultSet rs) throws SQLException {
+        rs.first();
+        return rs.getLong(1);
     }
 }
 ```
