@@ -187,6 +187,49 @@ connection.close();
 
 ## Defining the table mapping
 
-We define our Java to SQL mapping use simple Java objects.
+We define our Java to SQL mapping using Records. A Record is responsible for translating from and to JDBC ResultSets:
 
-To be continued...
+1. Hydrating Objects from ResultSets
+1. Dehydrating Objects to ResultSets
+1. Dealing with database auto generated keys
+
+Let's define ProductRecord to map Products to SQL:
+
+```java
+public abstract class AbstractRecord<T> implements Record<T> {
+    public void handleKeys(ResultSet keys, T entity) throws SQLException {
+        Access.idOf(entity).set(generatedId(keys));
+    }
+
+    private long generatedId(ResultSet rs) throws SQLException {
+        rs.first();
+        return rs.getLong(1);
+    }
+}
+
+public class ProductRecord extends AbstractRecord<Product> {
+    private final Table<Product> products = new Table<Product>("products", this);
+
+    private final Column<Long> id = products.LONG("id");
+    private final Column<String> number = products.STRING("number");
+    private final Column<String> name = products.STRING("name");
+    private final Column<String> description = products.STRING("description");
+
+    public Product hydrate(ResultSet rs) throws SQLException {
+        Product product = new Product(number.get(rs), name.get(rs), description.get(rs));
+        idOf(product).set(id.get(rs));
+        return product;
+    }
+
+    public void dehydrate(PreparedStatement st, Product product) throws SQLException {
+        id.set(st, idOf(product).get());
+        number.set(st, product.getNumber());
+        name.set(st, product.getName());
+        description.set(st, product.getDescription());
+    }
+
+    public static Table<Product> products() {
+        return new ProductRecord().products;
+    }
+}
+```
