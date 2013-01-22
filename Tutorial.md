@@ -8,16 +8,11 @@ There are products, and items associated to these products. There are also order
 
 We need an object model for our domain. Let's do something simple. 
 
-_Note that all domain objects use a surrogate key:_
-
-```java
-    private Long id;
-```
-
 So we have Products:
 ```java
 public class Product {
 
+    // We use a surrogate key for our domain objects
     private Long id;
     private String number;
     private String name;
@@ -197,6 +192,7 @@ Our ProductRecord, which maps Products to the database, looks like this:
 
 ```java
 public class ProductRecord extends AbstractRecord<Product> {
+    // Create a Table instance to represent the products table in the database
     private final Table<Product> products = new Table<Product>("products", this);
 
     private final Column<Long> id = products.LONG("id");
