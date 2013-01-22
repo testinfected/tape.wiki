@@ -6,9 +6,15 @@ There are products, and items associated to these products. There are also order
 
 ## The Object Model
 
-We need an object model for our domain. Let's do something simple.
+We need an object model for our domain. Let's do something simple. 
 
-We have Products:
+_Note that all domain objects use a surrogate key:_
+
+```java
+    private Long id;
+```
+
+So we have Products:
 ```java
 public class Product {
 
@@ -115,7 +121,7 @@ public class LineItem  {
 
 ## The Database
 
-We need a database schema to store our data. We'll make a simple schema that maps to our object model:
+We need a database schema to store our data. Let's use a local MySQL instance and make a simple schema that maps to our object model:
 
 ```sql
 create database petstore;
