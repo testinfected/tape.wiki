@@ -106,4 +106,4 @@ public class LineItem  {
 }
 ```
 
-Next to [The Database](https://github.com/testinfected/tape/wiki/Database)
+Next let's define the [Database Schema](https://github.com/testinfected/tape/wiki/Database)
