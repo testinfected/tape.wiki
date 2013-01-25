@@ -42,7 +42,7 @@ public class ProductRecord {
         Access.idOf(entity).set(generatedId(keys));
     }
 
-    // We now there is a single generated key and that it is a Long
+    // We know there's a single generated key and that it's a Long
     private long generatedId(ResultSet rs) throws SQLException {
         rs.first();
         return rs.getLong(1);
