@@ -9,11 +9,11 @@ We can use a where clause to restrain the selection:
 ```java
 // Select all products except the one with `name` 'dog'
 List<Product> products = Select.from(products).where("name != ?", "dog").list(connection);
-````
+```
 
 We can constrain our selection to the first record only:
 
 ```java
 // Select the product whose `number` is 'DOG-4161' or null if none is found
 Product product = Select.from(products).where("number = ?", "DOG-4161").first(connection);
-````
+```
