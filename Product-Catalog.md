@@ -14,13 +14,13 @@ public interface ProductCatalog {
 
 ### Products Database
 
-Here's how we could implement the Product Catalog:
+Here's how we might implement the ProductCatalog:
 
 ```java
 public class ProductsDatabase implements ProductCatalog {
 
     private final Connection connection;
-    private final Table<Product> products = ProductRecord.buildTable();
+    private final Table<Product> products = ProductRecord.products();
 
     public ProductsDatabase(Connection connection) {
         this.connection = connection;
