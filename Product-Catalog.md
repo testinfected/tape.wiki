@@ -13,6 +13,8 @@ public interface ProductCatalog {
 }
 ```
 
+### Products Database
+
 Here's how we could implement the Product Catalog:
 
 ```java
