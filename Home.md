@@ -2,9 +2,17 @@ Tape lets you easily do simple CRUD operations using plain JDBC.
 
 ### Installing
 
-You have to download and build yourself, until a version is available on maven central.
+You have the option to download and build yourself using either Maven or Buildr (there is no dependency).
 
-You can use either Maven or Buildr to generate the jar file (there is no dependency).
+You can also get version 0.1 from Maven Central:
+
+```xml
+<dependency>
+      <groupId>com.vtence.tape</groupId>
+      <artifactId>tape</artifactId>
+      <version>0.1</version>
+</dependency>
+```
 
 ### Documentation
 
