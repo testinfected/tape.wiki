@@ -21,3 +21,7 @@ Let's use as an example a simple online shopping application.
 ## Connecting to the database
 
 [Database Connection](https://github.com/testinfected/tape/wiki/Database-Connection)
+
+## Inserting Records
+
+[Inserting Records](https://github.com/testinfected/tape/wiki/Inserting-Records)
