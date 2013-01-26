@@ -1,6 +1,6 @@
 ### Mapping Java to SQL with Records
 
-We define our Java to SQL mapping using Records. 
+We define our Java to SQL mapping using Records: 
 
 ```java
 public interface Record<T> {
