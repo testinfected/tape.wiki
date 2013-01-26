@@ -1,8 +1,12 @@
+### Selecting all records from a table
+
 Let's select all existing products from the database:
 
 ```java
 List<Product> all = Select.from(products).list(connection);
 ```
+
+### Using a where clause to restrain a selection
 
 We can use a where clause to restrain the selection:
 
@@ -11,6 +15,17 @@ We can use a where clause to restrain the selection:
 List<Product> products = Select.from(products).where("name != ?", "dog").list(connection);
 ```
 
+### Aliasing the table name
+
+We can use an alias instead of the table name - for instance to shorten the where expression
+
+```java
+// Select all 'Labrador' products
+List<Product> selection = Select.from(products, "p").where("p.name like ?", "%Labrador").list(connection);
+```
+
+### Retrieving only the first in a series of records
+
 We can constrain our selection to the first record only:
 
 ```java
@@ -18,11 +33,7 @@ We can constrain our selection to the first record only:
 Product product = Select.from(products).where("number = ?", "DOG-4161").first(connection);
 ```
 
-We can use multiple criterion when selecting products:
-
-```java
-Product maleBulldog = Select.from(products).where("name like ? and description = ?", "%Bulldog", "male").first(connection);
-```
+### Using a join condition to select from multiple tables
 
 We can also select records from multiple tables using joins:
 
