@@ -43,3 +43,23 @@ List<Item> bulldogs = Select.from(items, "i").
         where("p.name = ?", "Bulldog").
         list(connection);
 ```
+
+We can use left joins to select data that might not exist in both tables:
+
+```java
+// Select all orders with number starting with '1000', paid or not
+List<Order> selection = Select.from(orders, "o").
+        leftJoin(payments, "p", "o.payment_id = p.id").
+        where("o.number like ?", "1000%").
+        list(connection);
+```
+
+Here is how we can order extracted records:
+
+```java
+// Select all lines of order number '00001234', sorted by line number
+List<LineItem> selection = Select.from(lineItems).
+                where("order_id = ?", "00001234").
+                orderBy("order_line desc").
+                list(connection);
+```
