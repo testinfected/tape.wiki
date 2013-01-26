@@ -4,7 +4,6 @@ Customers will issue order that we record in our order book:
 
 ```java
 public interface OrderBook {
-
     // Find an order by its unique number
     Order find(OrderNumber orderNumber);
 
