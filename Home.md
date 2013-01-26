@@ -19,7 +19,7 @@ Follow the links below in order to get an overview of Tape might be used:
 
 ### Documentation
 
-* [Defining Records](https://github.com/testinfected/tape/wiki/Records)
+* [Mapping Tables](https://github.com/testinfected/tape/wiki/Records)
 * [Selecting Records](https://github.com/testinfected/tape/wiki/Selecting-Records)
 * [Inserting Records](https://github.com/testinfected/tape/wiki/Inserting-Records)
 * [Updating Records](https://github.com/testinfected/tape/wiki/Updating-Records)
