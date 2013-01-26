@@ -6,6 +6,14 @@ You have to download and build yourself, until a version is available on maven c
 
 You can use either Maven or Buildr to generate the jar file (there is no dependency).
 
+### Documentation
+
+* [Mapping Tables](https://github.com/testinfected/tape/wiki/Records)
+* [Selecting Records](https://github.com/testinfected/tape/wiki/Selecting-Records)
+* [Inserting Records](https://github.com/testinfected/tape/wiki/Inserting-Records)
+* [Updating Records](https://github.com/testinfected/tape/wiki/Updating-Records)
+* [Deleting Records](https://github.com/testinfected/tape/wiki/Deleting-Records)
+
 ### Tutorial
 
 Follow the links below in order to get an overview of Tape might be used:
@@ -18,11 +26,3 @@ Follow the links below in order to get an overview of Tape might be used:
 * [The Products Catalog](https://github.com/testinfected/tape/wiki/Product-Catalog)
 * [The Item Inventory](https://github.com/testinfected/tape/wiki/Item-Inventory)
 * [The Order Book](https://github.com/testinfected/tape/wiki/Order-Book)
-
-### Documentation
-
-* [Mapping Tables](https://github.com/testinfected/tape/wiki/Records)
-* [Selecting Records](https://github.com/testinfected/tape/wiki/Selecting-Records)
-* [Inserting Records](https://github.com/testinfected/tape/wiki/Inserting-Records)
-* [Updating Records](https://github.com/testinfected/tape/wiki/Updating-Records)
-* [Deleting Records](https://github.com/testinfected/tape/wiki/Deleting-Records)
