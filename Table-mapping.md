@@ -1,4 +1,17 @@
+### Mapping Java to SQL with Records
+
 We define our Java to SQL mapping using Records. 
+
+```java
+public interface Record<T> {
+
+    T hydrate(ResultSet rs) throws SQLException;
+
+    void dehydrate(PreparedStatement st, T entity) throws SQLException;
+
+    void handleKeys(ResultSet keys, T entity) throws SQLException;
+}
+```
 
 A Record is responsible for translating to and from JDBC ResultSets. That means:
 
@@ -7,6 +20,8 @@ A Record is responsible for translating to and from JDBC ResultSets. That means:
 1. Handling database auto generated keys
 
 Records are not generated, you have to code them using plain Java.
+
+### Mapping a single class
 
 For example, our ProductRecord, which maps Products to the database, might look like this:
 
@@ -55,7 +70,7 @@ public class ProductRecord {
 }
 ```
 
-Other records can be defined in a similar way.
+### Mapping an association class
 
 There are situations where some records might depend on other records. This is the case with Items and Products. To create an Item, we need a reference on its associated Product. 
 
