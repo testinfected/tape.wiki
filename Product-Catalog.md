@@ -47,5 +47,6 @@ public class ProductsDatabase implements ProductCatalog {
     private static String matchAnywhere(final String pattern) {
         return "%" + pattern + "%";
     }
-}```
+}
+```
 
