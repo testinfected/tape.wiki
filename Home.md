@@ -17,6 +17,7 @@ Follow the links below in order to get an overview of Tape might be used:
 * [Connecting to the Database](https://github.com/testinfected/tape/wiki/Database-Connection)
 * [The Products Catalog](https://github.com/testinfected/tape/wiki/Product-Catalog)
 * [The Item Inventory](https://github.com/testinfected/tape/wiki/Item-Inventory)
+* [The Order Book](https://github.com/testinfected/tape/wiki/Order-Book)
 
 ### Documentation
 
