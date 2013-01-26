@@ -11,7 +11,7 @@ You can use either Maven or Buildr to generate the jar file (there is no depende
 Follow the links below in order to get an overview of Tape might be used:
 
 * [The Domain Model](https://github.com/testinfected/tape/wiki/Domain-Model)
-* [The Object Model](Inserting Records](https://github.com/testinfected/tape/wiki/Object-Model)
+* [The Object Model](https://github.com/testinfected/tape/wiki/Object-Model)
 * [The Database Schema](https://github.com/testinfected/tape/wiki/Database-Schema)
 * [Defining the Table Mapping](https://github.com/testinfected/tape/wiki/Table-Mapping)
 * [Connecting to the Database](https://github.com/testinfected/tape/wiki/Database-Connection)
