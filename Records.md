@@ -22,4 +22,4 @@ A Record is responsible for translating to and from JDBC ResultSets. That means:
 Records are not generated, you have to code them using plain Java.
 
 ### Going further
-For more information, have a look at the [Table Mapping(https://github.com/testinfected/tape/wiki/Table-Mapping) from the Tutorial.
+For more information, have a look at the [Table Mapping](https://github.com/testinfected/tape/wiki/Table-Mapping) from the Tutorial.
