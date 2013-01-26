@@ -4,7 +4,6 @@ Say we have the concept of an inventory of items:
 
 ```java
 public interface ItemInventory {
-    
     List<Item> findByProductNumber(String productNumber);
 
     Item find(ItemNumber itemNumber);
@@ -16,14 +15,14 @@ public interface ItemInventory {
 
 ### Items Database
 
-Here's how we could implement the ItemInventory:
+Here's how we might implement the ItemInventory:
 
 ```java
 public class ItemsDatabase implements ItemInventory {
 
     private final Connection connection;
-    private final Table<Product> products = ProductRecord.buildTable();
-    private final Table<Item> items = ItemRecord.buildTable(products);
+    private final Table<Product> products = ProductRecord.records();
+    private final Table<Item> items = ItemRecord.itemsOf(products);
 
     public ItemsDatabase(Connection connection) {
         this.connection = connection;
