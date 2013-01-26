@@ -4,7 +4,6 @@ Let's define an interface to represent a catalog of products (in DDD terms, a Re
 
 ```java
 public interface ProductCatalog {
-
     void add(Product product) throws DuplicateProductException;
 
     Product findByNumber(String productNumber);
