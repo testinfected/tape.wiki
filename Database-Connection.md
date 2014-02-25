@@ -6,3 +6,5 @@ Connection connection = dataSource.getConnection();
 // ...
 connection.close();
 ```
+
+Let's see how to use our mapping to access our [Product Database](https://github.com/testinfected/tape/wiki/Product-Catalog).
