@@ -72,7 +72,7 @@ List<Order> selection = Select.from(orders, "o").
 
 ### Ordering extracted records
 
-Here is we would order records:
+Here is how we would order records:
 
 ```java
 // Select all lines of order number '00001234', sorted by line number
