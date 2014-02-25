@@ -40,7 +40,7 @@ Product product = Select.from(products).where("number = ?", "DOG-4161").first(co
 
 ### Using a join condition to select from multiple tables
 
-We can select records from multiple tables using joins like this:
+We can select records from multiple tables using joins this way:
 
 ```java
 // Select all items related to products with name ending with 'Bulldog'
@@ -72,7 +72,7 @@ List<Order> selection = Select.from(orders, "o").
 
 ### Ordering extracted records
 
-Here is how we can order records:
+Here is we would order records:
 
 ```java
 // Select all lines of order number '00001234', sorted by line number
