@@ -82,3 +82,5 @@ public class ItemRecord {
    // ...
 }
 ```
+
+Now that the mapping is defined, we're ready to [connect to the database](https://github.com/testinfected/tape/wiki/Database-Connection).
