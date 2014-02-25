@@ -22,6 +22,8 @@ Let's use as an example a simple online shopping application.
 
 [Database Connection](https://github.com/testinfected/tape/wiki/Database-Connection)
 
-## Inserting Records
+## Implementing the Data Access Layer
 
-[Inserting Records](https://github.com/testinfected/tape/wiki/Inserting-Records)
+* [Product Catalog](https://github.com/testinfected/tape/wiki/Product-Catalog)
+* [Item Inventory](https://github.com/testinfected/tape/wiki/Item-Inventory)
+* [Order Book](https://github.com/testinfected/tape/wiki/Order-Book)
