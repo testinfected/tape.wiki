@@ -53,9 +53,7 @@ create table line_items (
 )
 ```
 
-That schema would be represented as:
-
-Let's start with the code representation of the schema:
+The code representation of the schema:
 
 ```java
 public class Schema {
