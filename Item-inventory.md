@@ -21,8 +21,8 @@ Here's how we might implement the ItemInventory:
 public class ItemsDatabase implements ItemInventory {
 
     private final Connection connection;
-    private final Table<Product> products = ProductRecord.records();
-    private final Table<Item> items = ItemRecord.itemsOf(products);
+    private final Table<Product> products = Schema.products();
+    private final Table<Item> items = Schema.itemsOf(products);
 
     public ItemsDatabase(Connection connection) {
         this.connection = connection;
