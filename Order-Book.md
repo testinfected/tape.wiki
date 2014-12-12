@@ -20,9 +20,9 @@ Here's how we might implement the OrderBook:
 public class OrdersDatabase implements OrderBook {
 
     private final Connection connection;
-    private final Table<PaymentMethod> payments = PaymentRecord.payments();
-    private final Table<Order> orders = OrderRecord.ordersWith(payments);
-    private final Table<LineItem> lineItems = LineItemRecord.lineItems();
+    private final Table<PaymentMethod> payments = Schema.payments();
+    private final Table<Order> orders = Schema.ordersWith(payments);
+    private final Table<LineItem> lineItems = Schema.lineItems();
 
     public OrdersDatabase(Connection connection) {
         this.connection = connection;
