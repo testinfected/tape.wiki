@@ -4,14 +4,20 @@ For example, our ProductRecord, which maps Products to the database, might look 
 
 ```java
 public class ProductRecord {
-    // Create a Table instance to represent the `products` table in the database
-    private final Table<Product> products = new Table<Product>("products", this);
- 
-    // Define type safe columns for the `products` table 
-    private final Column<Long> id = products.LONG("id");
-    private final Column<String> number = products.STRING("number");
-    private final Column<String> name = products.STRING("name");
-    private final Column<String> description = products.STRING("description");
+    private final Column<Long> id;
+    private final Column<String> number;
+    private final Column<String> name;
+    private final Column<String> description;
+
+    public ProductRecord(Column<Long> id,
+                         Column<String> number,
+                         Column<String> name,
+                         Column<String> description) {
+        this.id = id;
+        this.number = number;
+        this.name = name;
+        this.description = description;
+    }
 
     // Create a new instance of Product from a ResultSet
     public Product hydrate(ResultSet rs) throws SQLException {
@@ -56,20 +62,22 @@ We can simply pass dependent records as constructor parameters:
 ```java
 public class ItemRecord {
 
-    private final Table<Product> products;
+    private final Column<Long> id;
+    private final Column<String> number;
+    private final Column<Long> product;
+    private final Column<BigDecimal> price;
 
-    private final Table<Item> items = new Table<Item>("items", this);
+    private final Record<Product> products;
 
-    private final Column<Long> id = items.LONG("id");
-    private final Column<String> number = items.STRING("number");
-    private final Column<Long> product = items.LONG("product_id");
-    private final Column<BigDecimal> price = items.BIG_DECIMAL("price");
-
-    public static Table<Item> itemsOf(Table<Product> products) {
-        return new ItemRecord(products).items;
-    }
-
-    public ItemRecord(Table<Product> products) {
+    public ItemRecord(Column<Long> id,
+                      Column<String> number,
+                      Column<Long> product,
+                      Column<BigDecimal> price,
+                      Record<Product> products) {
+        this.id = id;
+        this.number = number;
+        this.product = product;
+        this.price = price;
         this.products = products;
     }
 
