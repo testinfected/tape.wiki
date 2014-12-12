@@ -20,7 +20,7 @@ Here's how we might implement the ProductCatalog:
 public class ProductsDatabase implements ProductCatalog {
 
     private final Connection connection;
-    private final Table<Product> products = ProductRecord.products();
+    private final Table<Product> products = Schema.products();
 
     public ProductsDatabase(Connection connection) {
         this.connection = connection;
