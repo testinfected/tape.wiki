@@ -45,11 +45,6 @@ public class ProductRecord {
         rs.first();
         return rs.getLong(1);
     }
-
-    // Publish the table mapping, e.g. for querying the database
-    public static Table<Product> products() {
-        return new ProductRecord().products;
-    }
 }
 ```
 
