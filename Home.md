@@ -10,7 +10,7 @@ You can also get version 0.2 from Maven Central:
 <dependency>
       <groupId>com.vtence.tape</groupId>
       <artifactId>tape</artifactId>
-      <version>0.1</version>
+      <version>0.2</version>
 </dependency>
 ```
 
