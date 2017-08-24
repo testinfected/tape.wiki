@@ -4,7 +4,7 @@ Tape lets you easily do simple CRUD operations using plain JDBC.
 
 You have the option to download and build yourself using either Maven or Buildr (there is no dependency).
 
-You can also get version 0.2 from Maven Central:
+You can also get version 0.4 from Maven Central:
 
 ```xml
 <dependency>
