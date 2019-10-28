@@ -1,3 +1,5 @@
+## Warning: documentation needs updating, have a look at the tests instead.
+
 Tape lets you easily do simple CRUD operations using plain JDBC.
 
 ### Installing
